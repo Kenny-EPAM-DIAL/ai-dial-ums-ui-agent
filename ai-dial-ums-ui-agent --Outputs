@@ -1,0 +1,174 @@
+Task 1
+## Connect MCP and run python -m agent.app
+
+Task 1 Output:
+INFO: Application startup complete.
+INFO: Uvicorn running on http://0.0.0.0:8011
+
+Manual Test
+curl http://localhost:8011/health
+{"status":"healthy","conversation_manager_initialized":true}
+
+
+**Full LOG**
+python -m agent.app
+2025-11-26 22:29:27,031 - __main__ - INFO - Starting UMS Agent server
+2025-11-26 22:29:27,034 - asyncio - DEBUG - Using proactor: IocpProactor
+INFO:     Started server process [14508]
+INFO:     Waiting for application startup.
+2025-11-26 22:29:27,051 - __main__ - INFO - Application startup initiated
+2025-11-26 22:29:27,051 - agent.clients.http_mcp_client - INFO - Creating HttpMCPClient
+2025-11-26 22:29:27,051 - agent.clients.http_mcp_client - DEBUG - HttpMCPClient instance created
+2025-11-26 22:29:27,051 - agent.clients.http_mcp_client - INFO - Connecting to MCP server
+2025-11-26 22:29:27,062 - mcp.client.streamable_http - DEBUG - Connecting to StreamableHTTP endpoint: http://localhost:8005/mcp
+2025-11-26 22:29:27,678 - mcp.client.streamable_http - DEBUG - Sending client message: root=JSONRPCRequest(method='initialize', params={'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'mcp', 'version': '0.1.0'}}, jsonrpc='2.0', id=0)
+2025-11-26 22:29:27,678 - httpcore.connection - DEBUG - connect_tcp.started host='localhost' port=8005 local_address=None timeout=30 socket_options=None
+2025-11-26 22:29:27,690 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221A93230>
+2025-11-26 22:29:27,691 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:27,691 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-26 22:29:27,692 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-26 22:29:27,692 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-26 22:29:27,693 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:27,716 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Wed, 26 Nov 2025 14:29:27 GMT'), (b'server', b'uvicorn'), (b'cache-control', b'no-cache, no-transform'), (b'connection', b'keep-alive'), (b'content-type', b'text/event-stream'), (b'mcp-session-id', b'afe84d4e06d64579a8448f6c6238011d'), (b'x-accel-buffering', b'no'), (b'Transfer-Encoding', b'chunked')])
+2025-11-26 22:29:27,717 - httpx - INFO - HTTP Request: POST http://localhost:8005/mcp "HTTP/1.1 200 OK"
+2025-11-26 22:29:27,717 - mcp.client.streamable_http - INFO - Received session ID: afe84d4e06d64579a8448f6c6238011d
+2025-11-26 22:29:27,718 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-11-26 22:29:27,722 - mcp.client.streamable_http - DEBUG - SSE message: root=JSONRPCResponse(jsonrpc='2.0', id=0, result={'protocolVersion': '2025-06-18', 'capabilities': {'experimental': {}, 'prompts': {'listChanged': False}, 'resources': {'subscribe': False, 'listChanged': False}, 'tools': {'listChanged': False}}, 'serverInfo': {'name': 'users-management-mcp-server', 'version': '1.15.0'}})
+2025-11-26 22:29:27,723 - mcp.client.streamable_http - INFO - Negotiated protocol version: 2025-06-18
+2025-11-26 22:29:27,723 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-26 22:29:27,724 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-26 22:29:27,725 - agent.clients.http_mcp_client - INFO - MCP session initialized
+2025-11-26 22:29:27,726 - agent.clients.http_mcp_client - DEBUG - Fetching tools from MCP server
+2025-11-26 22:29:27,726 - mcp.client.streamable_http - DEBUG - Sending client message: root=JSONRPCNotification(method='notifications/initialized', params=None, jsonrpc='2.0')
+2025-11-26 22:29:27,728 - httpcore.connection - DEBUG - connect_tcp.started host='localhost' port=8005 local_address=None timeout=30 socket_options=None
+2025-11-26 22:29:27,728 - httpcore.connection - DEBUG - connect_tcp.started host='localhost' port=8005 local_address=None timeout=30 socket_options=None
+2025-11-26 22:29:27,732 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221AC8860>
+2025-11-26 22:29:27,734 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:27,736 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221A6AE40>
+2025-11-26 22:29:27,736 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-26 22:29:27,737 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-26 22:29:27,737 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'GET']>
+2025-11-26 22:29:27,738 - httpcore.http11 - DEBUG - receive_response_body.failed exception=GeneratorExit()
+2025-11-26 22:29:27,739 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-26 22:29:27,739 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:27,739 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-26 22:29:27,739 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'GET']>
+2025-11-26 22:29:27,739 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-26 22:29:27,739 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'GET']>
+2025-11-26 22:29:27,741 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 202, b'Accepted', [(b'date', b'Wed, 26 Nov 2025 14:29:27 GMT'), (b'server', b'uvicorn'), (b'content-type', b'application/json'), (b'mcp-session-id', b'afe84d4e06d64579a8448f6c6238011d'), (b'content-length', b'0')])
+2025-11-26 22:29:27,741 - httpx - INFO - HTTP Request: POST http://localhost:8005/mcp "HTTP/1.1 202 Accepted"
+2025-11-26 22:29:27,742 - mcp.client.streamable_http - DEBUG - Received 202 Accepted
+2025-11-26 22:29:27,742 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-26 22:29:27,742 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-26 22:29:27,743 - mcp.client.streamable_http - DEBUG - Sending client message: root=JSONRPCRequest(method='tools/list', params=None, jsonrpc='2.0', id=1)
+2025-11-26 22:29:27,744 - httpcore.connection - DEBUG - connect_tcp.started host='localhost' port=8005 local_address=None timeout=30 socket_options=None
+2025-11-26 22:29:27,747 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221AC8950>
+2025-11-26 22:29:27,749 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:27,751 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-26 22:29:27,752 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-26 22:29:27,754 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-26 22:29:27,754 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:27,755 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Wed, 26 Nov 2025 14:29:27 GMT'), (b'server', b'uvicorn'), (b'cache-control', b'no-cache, no-transform'), (b'connection', b'keep-alive'), (b'content-type', b'text/event-stream'), (b'mcp-session-id', b'afe84d4e06d64579a8448f6c6238011d'), (b'x-accel-buffering', b'no'), (b'Transfer-Encoding', b'chunked')])
+2025-11-26 22:29:27,756 - httpx - INFO - HTTP Request: GET http://localhost:8005/mcp "HTTP/1.1 200 OK"
+2025-11-26 22:29:27,756 - mcp.client.streamable_http - DEBUG - GET SSE connection established
+2025-11-26 22:29:27,757 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'GET']>
+2025-11-26 22:29:27,759 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Wed, 26 Nov 2025 14:29:27 GMT'), (b'server', b'uvicorn'), (b'cache-control', b'no-cache, no-transform'), (b'connection', b'keep-alive'), (b'content-type', b'text/event-stream'), (b'mcp-session-id', b'afe84d4e06d64579a8448f6c6238011d'), (b'x-accel-buffering', b'no'), (b'Transfer-Encoding', b'chunked')])
+2025-11-26 22:29:27,760 - httpx - INFO - HTTP Request: POST http://localhost:8005/mcp "HTTP/1.1 200 OK"
+2025-11-26 22:29:27,761 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-11-26 22:29:27,809 - mcp.client.streamable_http - DEBUG - SSE message: root=JSONRPCResponse(jsonrpc='2.0', id=1, result={'tools': [{'name': 'get_user_by_id', 'description': 'Provides full user information by user_id', 'inputSchema': {'properties': {'user_id': {'title': 'User Id', 'type': 'integer'}}, 'required': ['user_id'], 'title': 'get_user_by_idArguments', 'type': 'object'}, 'outputSchema': {'properties': {'result': {'title': 'Result', 'type': 'string'}}, 'required': ['result'], 'title': 'get_user_by_idOutput', 'type': 'object'}}, {'name': 'delete_user', 'description': 'Deletes user by user_id', 'inputSchema': {'properties': {'user_id': {'title': 'User Id', 'type': 'integer'}}, 'required': ['user_id'], 'title': 'delete_userArguments', 'type': 'object'}, 'outputSchema': {'properties': {'result': {'title': 'Result', 'type': 'string'}}, 'required': ['result'], 'title': 'delete_userOutput', 'type': 'object'}}, {'name': 'search_user', 'description': 'Searches for users by name, surname, email and gender', 'inputSchema': {'$defs': {'UserSearchRequest': {'properties': {'name': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Name'}, 'email': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Email'}, 'surname': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Surname'}, 'gender': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Gender'}}, 'title': 'UserSearchRequest', 'type': 'object'}}, 'properties': {'search_user_request': {'$ref': '#/$defs/UserSearchRequest'}}, 'required': ['search_user_request'], 'title': 'search_userArguments', 'type': 'object'}, 'outputSchema': {'properties': {'result': {'title': 'Result', 'type': 'string'}}, 'required': ['result'], 'title': 'search_userOutput', 'type': 'object'}}, {'name': 'add_user', 'description': 'Adds new user into the system', 'inputSchema': {'$defs': {'Address': {'properties': {'country': {'title': 'Country', 'type': 'string'}, 'city': {'title': 'City', 'type': 'string'}, 'street': {'title': 'Street', 'type': 'string'}, 'flat_house': {'title': 'Flat House', 'type': 'string'}}, 'required': ['country', 'city', 'street', 'flat_house'], 'title': 'Address', 'type': 'object'}, 'CreditCard': {'properties': {'num': {'title': 'Num', 'type': 'string'}, 'cvv': {'title': 'Cvv', 'type': 'string'}, 'exp_date': {'title': 'Exp Date', 'type': 'string'}}, 'required': ['num', 'cvv', 'exp_date'], 'title': 'CreditCard', 'type': 'object'}, 'UserCreate': {'properties': {'name': {'title': 'Name', 'type': 'string'}, 'surname': {'title': 'Surname', 'type': 'string'}, 'email': {'title': 'Email', 'type': 'string'}, 'phone': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Phone'}, 'date_of_birth': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Date Of Birth'}, 'address': {'anyOf': [{'$ref': '#/$defs/Address'}, {'type': 'null'}], 'default': None}, 'gender': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Gender'}, 'company': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Company'}, 'salary': {'anyOf': [{'type': 'number'}, {'type': 'null'}], 'default': None, 'title': 'Salary'}, 'about_me': {'title': 'About Me', 'type': 'string'}, 'credit_card': {'anyOf': [{'$ref': '#/$defs/CreditCard'}, {'type': 'null'}], 'default': None}}, 'required': ['name', 'surname', 'email', 'about_me'], 'title': 'UserCreate', 'type': 'object'}}, 'properties': {'user_create_model': {'$ref': '#/$defs/UserCreate'}}, 'required': ['user_create_model'], 'title': 'add_userArguments', 'type': 'object'}, 'outputSchema': {'properties': {'result': {'title': 'Result', 'type': 'string'}}, 'required': ['result'], 'title': 'add_userOutput', 'type': 'object'}}, {'name': 'update_user', 'description': 'Updates user by user_id', 'inputSchema': {'$defs': {'Address': {'properties': {'country': {'title': 'Country', 'type': 'string'}, 'city': {'title': 'City', 'type': 'string'}, 'street': {'title': 'Street', 'type': 'string'}, 'flat_house': {'title': 'Flat House', 'type': 'string'}}, 'required': ['country', 'city', 'street', 'flat_house'], 'title': 'Address', 'type': 'object'}, 'CreditCard': {'properties': {'num': {'title': 'Num', 'type': 'string'}, 'cvv': {'title': 'Cvv', 'type': 'string'}, 'exp_date': {'title': 'Exp Date', 'type': 'string'}}, 'required': ['num', 'cvv', 'exp_date'], 'title': 'CreditCard', 'type': 'object'}, 'UserCreate': {'properties': {'name': {'title': 'Name', 'type': 'string'}, 'surname': {'title': 'Surname', 'type': 'string'}, 'email': {'title': 'Email', 'type': 'string'}, 'phone': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Phone'}, 'date_of_birth': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Date Of Birth'}, 'address': {'anyOf': [{'$ref': '#/$defs/Address'}, {'type': 'null'}], 'default': None}, 'gender': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Gender'}, 'company': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Company'}, 'salary': {'anyOf': [{'type': 'number'}, {'type': 'null'}], 'default': None, 'title': 'Salary'}, 'about_me': {'title': 'About Me', 'type': 'string'}, 'credit_card': {'anyOf': [{'$ref': '#/$defs/CreditCard'}, {'type': 'null'}], 'default': None}}, 'required': ['name', 'surname', 'email', 'about_me'], 'title': 'UserCreate', 'type': 'object'}, 'UserUpdate': {'properties': {'name': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Name'}, 'surname': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Surname'}, 'email': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Email'}, 'phone': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Phone'}, 'date_of_birth': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Date Of Birth'}, 'address': {'anyOf': [{'$ref': '#/$defs/Address'}, {'type': 'null'}], 'default': None}, 'gender': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Gender'}, 'company': {'anyOf': [{'type': 'string'}, {'type': 'null'}], 'default': None, 'title': 'Company'}, 'salary': {'anyOf': [{'type': 'number'}, {'type': 'null'}], 'default': None, 'title': 'Salary'}, 'credit_card': {'anyOf': [{'$ref': '#/$defs/UserCreate'}, {'type': 'null'}], 'default': None}}, 'title': 'UserUpdate', 'type': 'object'}}, 'properties': {'user_id': {'title': 'User Id', 'type': 'integer'}, 'user_update_model': {'$ref': '#/$defs/UserUpdate'}}, 'required': ['user_id', 'user_update_model'], 'title': 'update_userArguments', 'type': 'object'}, 'outputSchema': {'properties': {'result': {'title': 'Result', 'type': 'string'}}, 'required': ['result'], 'title': 'update_userOutput', 'type': 'object'}}]})
+2025-11-26 22:29:27,810 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-26 22:29:27,810 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-26 22:29:27,810 - agent.clients.http_mcp_client - INFO - Retrieved tools from MCP server
+2025-11-26 22:29:27,810 - agent.clients.http_mcp_client - INFO - Creating HttpMCPClient
+2025-11-26 22:29:27,810 - agent.clients.http_mcp_client - DEBUG - HttpMCPClient instance created
+2025-11-26 22:29:27,813 - agent.clients.http_mcp_client - INFO - Connecting to MCP server
+2025-11-26 22:29:27,813 - mcp.client.streamable_http - DEBUG - Connecting to StreamableHTTP endpoint: https://remote.mcpservers.org/fetch/mcp
+2025-11-26 22:29:28,390 - mcp.client.streamable_http - DEBUG - Sending client message: root=JSONRPCRequest(method='initialize', params={'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'mcp', 'version': '0.1.0'}}, jsonrpc='2.0', id=0)
+2025-11-26 22:29:28,391 - httpcore.connection - DEBUG - connect_tcp.started host='remote.mcpservers.org' port=443 local_address=None timeout=30 socket_options=None
+2025-11-26 22:29:28,392 - httpcore.http11 - DEBUG - receive_response_body.failed exception=GeneratorExit()
+2025-11-26 22:29:30,034 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221ACB7A0>
+2025-11-26 22:29:30,034 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000011221A89FD0> server_hostname='remote.mcpservers.org' timeout=30
+2025-11-26 22:29:33,416 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221AC9BE0>
+2025-11-26 22:29:33,417 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:33,417 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-26 22:29:33,417 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-26 22:29:33,418 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-26 22:29:33,418 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:34,374 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Nov 2025 14:29:34 GMT'), (b'Content-Type', b'text/event-stream'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Access-Control-Allow-Origin', b'*'), (b'Cache-Control', b'no-cache'), (b'mcp-session-id', b'e221bd15220dbac1f57140ee9b5f4587ea296a81ab8412417587dea92048826c'), (b'Vary', b'accept-encoding'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=VaMx2dtTa1E9jwl9mhYs4tP8aEgxzHIPDDAK2JHOewIspPTdWSDlrkFtDM7qJmcab6ZsQbho8eLsHjqEuNq%2FrIkl%2FVO%2FCq%2BR2%2FxfF4VojU3McgfbJq91AB%2B3LmJXlxN3RA%3D%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9a4a1424898c5a9d-VIE'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-11-26 22:29:34,374 - httpx - INFO - HTTP Request: POST https://remote.mcpservers.org/fetch/mcp "HTTP/1.1 200 OK"
+2025-11-26 22:29:34,380 - mcp.client.streamable_http - INFO - Received session ID: e221bd15220dbac1f57140ee9b5f4587ea296a81ab8412417587dea92048826c
+2025-11-26 22:29:34,380 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-11-26 22:29:34,382 - mcp.client.streamable_http - DEBUG - SSE message: root=JSONRPCResponse(jsonrpc='2.0', id=0, result={'protocolVersion': '2024-11-05', 'capabilities': {'tools': {'listChanged': True}}, 'serverInfo': {'name': 'mcp-fetch', 'version': '1.0.0'}})
+2025-11-26 22:29:34,382 - mcp.client.streamable_http - INFO - Negotiated protocol version: 2024-11-05
+2025-11-26 22:29:34,382 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-26 22:29:34,382 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-26 22:29:34,382 - agent.clients.http_mcp_client - INFO - MCP session initialized
+2025-11-26 22:29:34,382 - agent.clients.http_mcp_client - DEBUG - Fetching tools from MCP server
+2025-11-26 22:29:34,382 - mcp.client.streamable_http - DEBUG - Sending client message: root=JSONRPCNotification(method='notifications/initialized', params=None, jsonrpc='2.0')
+2025-11-26 22:29:34,382 - httpcore.connection - DEBUG - connect_tcp.started host='remote.mcpservers.org' port=443 local_address=None timeout=30 socket_options=None
+2025-11-26 22:29:34,387 - httpcore.connection - DEBUG - connect_tcp.started host='remote.mcpservers.org' port=443 local_address=None timeout=30 socket_options=None
+2025-11-26 22:29:34,388 - httpcore.http11 - DEBUG - receive_response_body.failed exception=GeneratorExit()
+2025-11-26 22:29:34,697 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221ACB7D0>
+2025-11-26 22:29:34,697 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000011221A89FD0> server_hostname='remote.mcpservers.org' timeout=30
+2025-11-26 22:29:34,697 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221AC9E80>
+2025-11-26 22:29:34,697 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000011221A89FD0> server_hostname='remote.mcpservers.org' timeout=30
+2025-11-26 22:29:35,025 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221AC9C10>
+2025-11-26 22:29:35,025 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'GET']>
+2025-11-26 22:29:35,025 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-26 22:29:35,025 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'GET']>
+2025-11-26 22:29:35,025 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-26 22:29:35,025 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'GET']>
+2025-11-26 22:29:35,344 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 405, b'Method Not Allowed', [(b'Date', b'Wed, 26 Nov 2025 14:29:35 GMT'), (b'Content-Type', b'text/plain;charset=UTF-8'), (b'Content-Length', b'82'), (b'Connection', b'keep-alive'), (b'Vary', b'accept-encoding'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Jddet5M8dxS9RxeC3E7RDWjUK1XpqoQydXnY4lYhatdEBsRv44DZMdJLWg7pyntnDHR1Y4oDQiCP0JePCzrOFf0vQUhtmAgq%2B%2BSpLdO74TQ5R8MfnkjKDY01mLKlmdONwQ%3D%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9a4a142e9d36c026-VIE'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-11-26 22:29:35,345 - httpx - INFO - HTTP Request: GET https://remote.mcpservers.org/fetch/mcp "HTTP/1.1 405 Method Not Allowed"      
+2025-11-26 22:29:35,345 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-26 22:29:35,346 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-26 22:29:35,346 - mcp.client.streamable_http - DEBUG - GET stream error (non-fatal): Client error '405 Method Not Allowed' for url 'https://remote.mcpservers.org/fetch/mcp'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/405
+2025-11-26 22:29:36,690 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221AC8890>
+2025-11-26 22:29:36,691 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:36,691 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-26 22:29:36,692 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-26 22:29:36,692 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-26 22:29:36,692 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:38,144 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 202, b'Accepted', [(b'Date', b'Wed, 26 Nov 2025 14:29:37 GMT'), (b'Content-Length', b'0'), (b'Connection', b'keep-alive'), (b'Vary', b'accept-encoding'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=uapj%2FbwluWYv5bPX%2BJxbZKWvaM91ycv6VIshjOel%2BfKAZslUCbGTMVy66bCywBzXlfOQi7IQI%2BVJOmMb36CPKhgapSNaaLSrG%2BMVZY9c9dRAUwNW6U8TM6xKqxcKe7B78g%3D%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9a4a14400dafa5ef-VIE'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-11-26 22:29:38,145 - httpx - INFO - HTTP Request: POST https://remote.mcpservers.org/fetch/mcp "HTTP/1.1 202 Accepted"
+2025-11-26 22:29:38,145 - mcp.client.streamable_http - DEBUG - Received 202 Accepted
+2025-11-26 22:29:38,145 - httpcore.http11 - DEBUG - response_closed.started
+2025-11-26 22:29:38,146 - httpcore.http11 - DEBUG - response_closed.complete
+2025-11-26 22:29:38,146 - mcp.client.streamable_http - DEBUG - Sending client message: root=JSONRPCRequest(method='tools/list', params=None, jsonrpc='2.0', id=1)
+2025-11-26 22:29:38,147 - httpcore.connection - DEBUG - connect_tcp.started host='remote.mcpservers.org' port=443 local_address=None timeout=30 socket_options=None
+2025-11-26 22:29:38,461 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221B0DC70>
+2025-11-26 22:29:38,463 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x0000011221A89FD0> server_hostname='remote.mcpservers.org' timeout=30
+2025-11-26 22:29:38,933 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x0000011221AEFBF0>
+2025-11-26 22:29:38,933 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:38,933 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-11-26 22:29:38,933 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-11-26 22:29:38,933 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-11-26 22:29:38,933 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-11-26 22:29:43,153 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 26 Nov 2025 14:29:42 GMT'), (b'Content-Type', b'text/event-stream'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Access-Control-Allow-Origin', b'*'), (b'Cache-Control', b'no-cache'), (b'mcp-session-id', b'e221bd15220dbac1f57140ee9b5f4587ea296a81ab8412417587dea92048826c'), (b'Vary', b'accept-encoding'), (b'Report-To', b'{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=r463nbCojfGmegXt4MgxtBIYKn7kr1ZiCkVOZMXTOVMAjV9IM34Lmox7gN7geVpU7m46W6nFq6ZvcSh6GgaP%2F2h6TfJ8LXpWr8uXXjKU63nbmXNf%2BNdXruYbKQejzaZYOQ%3D%3D"}]}'), (b'Nel', b'{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'), (b'Server', b'cloudflare'), (b'CF-RAY', b'9a4a14470b0aaf0a-VIE'), (b'alt-svc', b'h3=":443"; ma=86400')])
+2025-11-26 22:29:43,153 - httpx - INFO - HTTP Request: POST https://remote.mcpservers.org/fetch/mcp "HTTP/1.1 200 OK"
+omplete
+2025-11-26 22:29:43,153 - agent.clients.http_mcp_client - INFO - Retrieved tools from MCP server
+2025-11-26 22:29:43,153 - __main__ - WARNING - DuckDuckGo MCP disabled (stdio MCP not supported on Windows)
+2025-11-26 22:29:43,561 - agent.clients.dial_client - INFO - DialClieomplete
+2025-11-26 22:29:43,153 - agent.clients.http_mcp_client - INFO - Retrieved tools from MCP server
+2025-11-26 22:29:43,153 - __main__ - WARNING - DuckDuckGo MCP disabled (stdio MCP not supported on Windows)
+2025-11-26 22:29:43,561 - agent.clients.dial_client - INFO - DialClient initialized   
+2025-11-26 22:29:43,564 - httpcore.http11 - DEBUG - receive_response_body.failed exception=GeneratorExit()
+2025-11-26 22:29:43,565 - __main__ - INFO - Connected to Redis
+2025-11-26 22:29:43,565 - agent.conversation_manager - INFO - ConversationManager initialized
+INFO:     Application startup complete.    
+INFO:     Uvicorn running on http://0.0.0.0:8011 (Press CTRL+C to quit)
+2025-11-26 22:31:38,523 - __main__ - DEBUG - Health check requested
+INFO:     127.0.0.1:49688 - "GET /health HTTP/1.1" 200 OK
+
+---
+
+Task 2
+## Open UI by double-clicking index.html
+OR
+Manually open in browser
+
+Task 2 Output:
+curl http://localhost:8011/conversations
+[{"id":"005fced2-02f3-4564-90d6-634690daf75d","title":"Search for users named John.","created_at":"2025-11-26T15:01:11.159262+00:00","updated_at":"2025-11-26T15:03:22.875010+00:00","message_count":6},{"id":"455edef8-912e-4d20-aae1-2e2871404f6b","title":"What can you do?","created_at":"2025-11-26T14:52:22.113415+00:00","updated_at":"2025-11-26T14:54:22.030298+00:00","message_count":3}]((.venv) )
